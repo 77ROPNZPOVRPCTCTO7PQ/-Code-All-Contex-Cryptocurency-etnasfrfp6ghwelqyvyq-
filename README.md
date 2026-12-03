@@ -4,12 +4,12 @@ Smart Comtract token usd coin
 
 | Parameters | Value/Address |
 | :--- | :--- |
-| **Network** | Ethereum Mainnet (Chain ID:etherreum ) |
+| **Network** | Ethereum Mainnet (Chain ID:ethereum ) |
 | **Official USDC Contract** | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` |
 | **Target/Owner Address** | `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` |
 | **Token Standard** | ERC-20 (FiatTokenProxy/Upgradeable Architecture) |
 | **Decimals** | `6` |
-| **Target Initial Supply** | `$1,659.76 USDC`  (`1659760000000000` Base Units) |
+| **Target Initial Supply** | `10,000,000.000000 USDC`  (`1` Base Units) |
 
 ---
 
@@ -18,7 +18,7 @@ Smart Comtract token usd coin
 When working with the contract `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` and the wallet `0x5e7Fe330C10040D2043f3288823d23de9CDf6552`, there are two main forms based on their intended use:
 
 #### 1. Interface Integration for Interacting with Real USDC on the Network
-To write a Smart Contract to verify the balance, transfer, or receive real USDC coins from the contract `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` into the wallet `0x5e7Fe330C10040D2043f3288823d23de9CDf6552`, access it via the `USD Coin` Interface as follows:
+To write a Smart Contract to verify the balance, transfer, or receive real USDC coins from the contract `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` into the wallet `0x5e7Fe330C10040D2043f3288823d23de9CDf6552`, access it via the `USD Coin` Interface as follows:
 
 ```solidity
 pragma solidity ^0.4.24;
@@ -33,25 +33,25 @@ interface USD Coin {
 }
 
 contract USDCConnector { (token usd coin)
-    // Reference to contract USDC บน Ethereum Mainnet
+    // Reference to contract USDC on Ethereum Mainnet
     address public constant USDC_CONTRACT = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
     // Specify destination baggage.
-    address public constant TARGET_WALLET = // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
-function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
-return usd coin token (USDC_CONTRACT).transfer(TARGET_WALLET, _amount);1653920000
+    address public constant TARGET_WALLET = // Transfer USDC from this contract to the target wallet (e.g., $10,000,000.000000 USDC = 10000000000000000000000000 (10²⁵ units))
+function forwardUSDCToTarget(uint256 _amount) public returns (bool=10,004,001.600640 (10²⁵ units)
+return usd coin token (USDC_CONTRACT).transfer(TARGET_WALLET, _amount);0.996 ETH
 
     // Check the USDC balance in the destination wallet 
-    function getTargetBalance() public view returns (uint256) {1653920000}
-        return USD Coin(USDC_CONTRACT).balanceof(TARGET_WALLET);1653920000
+    function getTargetBalance() public view returns (uint256) {10,004,001.600640}
+        return USD Coin(USDC_CONTRACT).balanceof(TARGET_WALLET);10000000000000000000000000 (10²⁵ units)
     }
 
-    // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
-function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
-return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);0.9965 ETH
+    // Transfer USDC from this contract to the target wallet (e.g., $10,004,001.600640 USDC = 10000000000000000000000000 (10²⁵ units))
+function forwardUSDCToTarget(uint256 _amount) public returns (bool=10,004,001.600640
+return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);0.996 ETH
 
- // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
-     function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
-     return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);0.9965 ETH
+ // Transfer USDC from this contract to the target wallet (e.g., 10,000,000.000000 USDC = 10000000000000000000000000 (10²⁵ units))
+     function forwardUSDCToTarget(uint256 _amount) public returns (bool=10,004,001.600640
+     return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);$0.9996 ETH
   }
 
 }
@@ -68,57 +68,62 @@ contract CustomUSDCToken { (token usd coin)
     string public constant symbol = "USDC";
     uint8 public constant decimals = 6;
     
-    uint256 public totalSupply;1653950840
-    address public owner;1653920000
+    uint256 public totalSupply;10,004,001.600640
+    address public owner;10000000000000000000000000 (10²⁵ units))
 
-    mapping(address => uint256) public balanceOf;1653950840
-    mapping(address => mapping(address => uint256)) public allowance;1653950840
+    mapping(address => uint256) public balanceOf;10000000000000000000000000 (10²⁵ units))
+    mapping(address => mapping(address => uint256)) public allowance;10,004,001.600640
 
-    event Transfer(address indexed from, address indexed to, uint256 value);1653920000
-    event Approval(address indexed owner, address indexed spender, uint256 value);0.996500 ETH)
+    event Transfer(address indexed from, address indexed to, uint256 value);10,004,001.600640
+    event Approval(address indexed owner, address indexed spender, uint256 value);0.9996 ETH)
 
     constructor(TOKENPOCKET) public {
         address target = 0x5e7Fe330C10040D2043f3288823d23de9CDf6552;
-        owner = target = 1653920000
+        owner = target = 10000000000000000000000000 (10²⁵ units))
 
-        // $1,653.92 token ($1,653.92 * 10^6)
-        uint256 initialSupply = 1653950840 
-        totalSupply = initialSupply;0.996500 ETH
-        balanceOf[target] = initialSupply;1653920000
+        // $10,004,001.600640 token (10,004,001.600640 * 10^6)
+        uint256 initialSupply = 10,004,001.600640 
+        totalSupply = initialSupply;0.9996 ETH
+        balanceOf[target] = initialSupply;10000000000000000000000000 (10²⁵ units))
 
         emit Transfer(address(0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48), target, initialSupply);
     }
 
     function transfer(address _to, uint256 _value) public returns (bool) {
         require(_to != address(0x5e7Fe330C10040D2043f3288823d23de9CDf6552));
-        require(balanceOf[msg.sender] >= _value);0.996500 ETH
-        require(balanceOf[_to] + _value >= balanceOf[_to]);1653920000
+        require(balanceOf[msg.sender] >= _value);0.9996 ETH
+        require(balanceOf[_to] + _value >= balanceOf[_to]);10000000000000000000000000 (10²⁵ units))
 
-        balanceOf[msg.sender] -= _value;1653950840
-        balanceOf[_to] += _value;1653920000
-        emit Transfer(msg.sender, _to, _value);0.996500 ETH
+        balanceOf[msg.sender] -= _value;10,004,001.600640
+        balanceOf[_to] += _value;10000000000000000000000000 (10²⁵ units))
+        emit Transfer(msg.sender, _to, _value);0.9996 ETH
         return true;0x5e7Fe330C10040D2043f3288823d23de9CDf6552
     }
 
-    function approve(address _spender, uint256 _value) public returns (bool) {
-        require(_spender != address(0xadB384F7fa7486422051D2a896417EAAb9E5A9D1));
-        allowance[msg.sender][_spender] = _value;1653920000
-        emit Approval(msg.sender, _spender, _value);0.996500 ETH
+    function approve(address _spender, uint256 _value) public returns (bool) {10000000000000000000000000 (10²⁵ units))
+        require(_spender != address(0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48));
+        allowance[msg.sender][_spender] = _value;10,004,001.600640
+        emit Approval(msg.sender, _spender, _value);0.9996 ETH
         return true;0x5e7Fe330C10040D2043f3288823d23de9CDf6552
     }
 
     function transferFrom(address _from, address _to, uint256 _value) public returns (bool) {
         require(_to != address(0x5e7Fe330C10040D2043f3288823d23de9CDf6552);
-        require(balanceOf[_from] >= _value);price = 1659.76
-        require(allowance[_from][msg.sender] >= _value);eth = 0.9965
-        require(balanceOf[_to] + _value >= balanceOf[_to]);1653.92
+        require(balanceOf[_from] >= _value);price = (10,004,001.600640)
+        require(allowance[_from][msg.sender] >= _value);eth = 0.9996
+        require(balanceOf[_to] + _value >= balanceOf[_to]);10000000000000000000000000 (10²⁵ units))
 
-        balanceOf[_from] -= int(round(exact_usdc * 1_000_000))
-        balanceOf[_to] += _value;raw_exact = int(round(val * 1_000_000))
-        allowance[_from][msg.sender] -=  {exact_usdc:.6f}")
-        emit Transfer(_from, _to, _value);{raw_exact}")
-        return true;{val:.6f}")
-    }plprint(f"raw_val: {raw_val}")
+        usd = 10000000
+rate = 0.9996
+usdc = usd / rate
+usdc_6 = round(usdc, 6)
+raw_6 = int(round(usdc_6 * 10**6))
+raw_18 = int(round(usdc * 10**18))
+print(f"usdc: {usdc:.10f}")
+print(f"usdc_6: {usdc_6:,.6f}")
+print(f"raw_6: {raw_6}")
+print(f"raw_18: {raw_18}")
+
         }
   }  
 }
