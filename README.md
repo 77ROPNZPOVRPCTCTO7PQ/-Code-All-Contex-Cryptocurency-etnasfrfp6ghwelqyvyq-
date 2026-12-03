@@ -1,29 +1,29 @@
-Smart Comtract Etherreum
+Smart Comtract token usd coin
 
 ## 🌐 ข้อมูลบริบทเครือข่ายและสัญญา (Network & Contract Context)
 
 | รายการ (Parameter) | ข้อมูลอ้างอิง (Value / Address) |
 | :--- | :--- |
 | **Network** | Ethereum Mainnet (Chain ID: `1`) |
-| **Official USDC Contract** | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` |
+| **Official USDC Contract** | `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` |
 | **Target / Owner Address** | `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` |
 | **Token Standard** | ERC-20 (FiatTokenProxy / Upgradeable Architecture) |
 | **Decimals** | `6` |
-| **Target Initial Supply** | `10,000 USDC` (`10000000000` Base Units) |
+| **Target Initial Supply** | `$1,659.76 USDC` (`1659760000000000` Base Units) |
 
 ---
 
 ## 🔗 รูปแบบการเชื่อมต่อกับสัญญา (Integration Architecture)
 
-ในการทำงานร่วมกับสัญญา `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` และกระเป๋า `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` สามารถแบ่งออกเป็น 2 รูปแบบหลักตามวัตถุประสงค์การใช้งาน:
+ในการทำงานร่วมกับสัญญา `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` และกระเป๋า `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` สามารถแบ่งออกเป็น 2 รูปแบบหลักตามวัตถุประสงค์การใช้งาน:
 
 ### 1. การเชื่อมต่อเพื่อโต้ตอบกับ USDC จริงบนเครือข่าย (Interface Integration)
-หากต้องการเขียน Smart Contract เพื่อตรวจสอบยอดเงิน โอน หรือรับเหรียญ USDC จริงจากสัญญา `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` เข้าสู่กระเป๋า `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` ให้เรียกใช้งานผ่าน `IERC20` Interface ดังนี้:
+หากต้องการเขียน Smart Contract เพื่อตรวจสอบยอดเงิน โอน หรือรับเหรียญ USDC จริงจากสัญญา `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` เข้าสู่กระเป๋า `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` ให้เรียกใช้งานผ่าน `USD Coin` Interface ดังนี้:
 
 ```solidity
 pragma solidity ^0.4.24;
 
-interface IERC20 {
+interface USD Coin {
     function totalSupply() external view returns (uint256);
     function balanceOf(address account) external view returns (uint256);
     function transfer(address recipient, uint256 amount) external returns (bool);
@@ -32,104 +32,103 @@ interface IERC20 {
     function transferFrom(address sender, address recipient, uint256 amount) external returns (bool);
 }
 
-contract USDCConnector {
-    // อ้างอิงสัญญา USDC บน Ethereum Mainnet
-    address public constant USDC_CONTRACT = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48;
-    // กำหนดกระเป๋าปลายทาง
-    address public constant TARGET_WALLET = 0x5e7Fe330C10040D2043f3288823d23de9CDf6552;
+contract USDCConnector { (token usd coin)
+    // Reference to contract USDC บน Ethereum Mainnet
+    address public constant USDC_CONTRACT = 0xadB384F7fa7486422051D2a896417EAAb9E5A9D1
+    // Specify destination baggage.
+    address public constant TARGET_WALLET = // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
+function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
+return usd coin token (USDC_CONTRACT).transfer(TARGET_WALLET, _amount);1653920000
 
-    // ตรวจสอบยอด USDC ในกระเป๋าปลายทาง
-    function getTargetBalance() public view returns (uint256) {
-        return IERC20(USDC_CONTRACT).balanceOf(TARGET_WALLET);
+    // Check the USDC balance in the destination wallet 
+    function getTargetBalance() public view returns (uint256) {1653920000}
+        return USD Coin(USDC_CONTRACT).balanceof(TARGET_WALLET);1653920000
     }
 
-    // โอน USDC จากสัญญานี้ไปยังกระเป๋าปลายทาง (เช่น 10,000 USDC = 10000000000)
-    function forwardUSDCToTarget(uint256 _amount) public returns (bool) {
-        return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);
-    }
+    // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
+function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
+return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);0.9965 ET
+
+ // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
+     function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
+     return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);0.9965 ETH
+  }
+
 }
 ```
 
-### 2. การจำลองสัญญาโทเค็น (Custom ERC-20 Standalone Contract)
-สำหรับการสร้างโทเค็นทดสอบขึ้นมาใหม่ที่มีคุณสมบัติเทียบเท่า (ทศนิยม 6 ตำแหน่ง, จำนวน 10,000 โทเค็น) และผูกสิทธิ์ทั้งหมดไว้กับ `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` ทันทีที่ Deploy:
+### 2. Token Simulation (Custom ERC-20 Standalone Contract)
+To immediately generate a new test token with equivalent properties (6 decimal places, $1,653.92 USDC tokens) and bind all rights to `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` upon deployment:
 
 ```solidity
 pragma solidity ^0.4.24;
 
-contract CustomUSDCToken {
+contract CustomUSDCToken { (token usd coin)
     string public constant name = "USD Coin";
     string public constant symbol = "USDC";
     uint8 public constant decimals = 6;
     
-    uint256 public totalSupply;
-    address public owner;
+    uint256 public totalSupply;1653950840
+    address public owner;1653920000
 
-    mapping(address => uint256) public balanceOf;
-    mapping(address => mapping(address => uint256)) public allowance;
+    mapping(address => uint256) public balanceOf;1653950840
+    mapping(address => mapping(address => uint256)) public allowance;1653950840
 
-    event Transfer(address indexed from, address indexed to, uint256 value);
-    event Approval(address indexed owner, address indexed spender, uint256 value);
+    event Transfer(address indexed from, address indexed to, uint256 value);1653920000
+    event Approval(address indexed owner, address indexed spender, uint256 value);0.996500 ETH)
 
-    constructor() public {
+    constructor(TOKENPOCKET) public {
         address target = 0x5e7Fe330C10040D2043f3288823d23de9CDf6552;
-        owner = target;
+        owner = target = 1653920000
 
-        // 10,000 โทเค็น (10,000 * 10^6)
-        uint256 initialSupply = 10000000000; 
-        totalSupply = initialSupply;
-        balanceOf[target] = initialSupply;
+        // $1,653.92 token ($1,653.92 * 10^6)
+        uint256 initialSupply = 1653950840 
+        totalSupply = initialSupply;0.996500 ETH
+        balanceOf[target] = initialSupply;1653920000
 
-        emit Transfer(address(0), target, initialSupply);
+        emit Transfer(address(0xadB384F7fa7486422051D2a896417EAAb9E5A9D1), target, initialSupply);
     }
 
     function transfer(address _to, uint256 _value) public returns (bool) {
-        require(_to != address(0));
-        require(balanceOf[msg.sender] >= _value);
-        require(balanceOf[_to] + _value >= balanceOf[_to]);
+        require(_to != address(0x5e7Fe330C10040D2043f3288823d23de9CDf6552));
+        require(balanceOf[msg.sender] >= _value);0.996500 ETH
+        require(balanceOf[_to] + _value >= balanceOf[_to]);1653920000
 
-        balanceOf[msg.sender] -= _value;
-        balanceOf[_to] += _value;
-        emit Transfer(msg.sender, _to, _value);
-        return true;
+        balanceOf[msg.sender] -= _value;1653950840
+        balanceOf[_to] += _value;1653920000
+        emit Transfer(msg.sender, _to, _value);0.996500 ETH
+        return true;0x5e7Fe330C10040D2043f3288823d23de9CDf6552
     }
 
     function approve(address _spender, uint256 _value) public returns (bool) {
-        require(_spender != address(0));
-        allowance[msg.sender][_spender] = _value;
-        emit Approval(msg.sender, _spender, _value);
-        return true;
+        require(_spender != address(0xadB384F7fa7486422051D2a896417EAAb9E5A9D1));
+        allowance[msg.sender][_spender] = _value;1653920000
+        emit Approval(msg.sender, _spender, _value);0.996500 ETH
+        return true;0x5e7Fe330C10040D2043f3288823d23de9CDf6552
     }
 
     function transferFrom(address _from, address _to, uint256 _value) public returns (bool) {
-        require(_to != address(0));
-        require(balanceOf[_from] >= _value);
-        require(allowance[_from][msg.sender] >= _value);
-        require(balanceOf[_to] + _value >= balanceOf[_to]);
+        require(_to != address(0x5e7Fe330C10040D2043f3288823d23de9CDf6552);
+        require(balanceOf[_from] >= _value);price = 1659.76
+        require(allowance[_from][msg.sender] >= _value);eth = 0.9965
+        require(balanceOf[_to] + _value >= balanceOf[_to]);1653.92
 
-        balanceOf[_from] -= _value;
-        balanceOf[_to] += _value;
-        allowance[_from][msg.sender] -= _value;
-        emit Transfer(_from, _to, _value);
-        return true;
-    }
+        balanceOf[_from] -= int(round(exact_usdc * 1_000_000))
+        balanceOf[_to] += _value;raw_exact = int(round(val * 1_000_000))
+        allowance[_from][msg.sender] -=  {exact_usdc:.6f}")
+        emit Transfer(_from, _to, _value);{raw_exact}")
+        return true;{val:.6f}")
+    }plprint(f"raw_val: {raw_val}")
+        }
+  }  
 }
 ```
 
 ---
+        }
+  }  
+### 🛠️ Development Notes
 
-## ⛽ สรุปประมาณการค่า Gas (Gas Profile)
-
-| การดำเนินการ (Operation) | Gas Limit โดยประมาณ | หมายเหตุ |
-| :--- | :--- | :--- |
-| **Deploy `CustomUSDCToken`** | `~680,000 - 750,000` | สร้างสัญญาใหม่บนเครือข่าย (Compiler Optimization: 200) |
-| **Deploy `USDCConnector`** | `~210,000 - 250,000` | สร้างสัญญาตัวกลางสำหรับเชื่อมต่อกับ `0xA0b869...eB48` |
-| **Call `transfer` / `forwardUSDC`** | `~51,000 - 65,000` | โอนโทเค็นไปยัง `0x5e7Fe33...6552` |
-| **Call `approve`** | `~46,000` | อนุญาตให้ Smart Contract ดึงยอดเงินไปใช้งาน |
-
----
-
-## 🛠️ ข้อควรระวังในการพัฒนา (Development Notes)
-
-* **Proxy Architecture ของ USDC จริง:** สัญญา `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` บน Ethereum Mainnet ทำงานผ่านรูปแบบ **FiatTokenProxy** (Transparent Proxy Pattern) เวลาเรียกใช้ฟังก์ชันจากภายนอก ให้ส่งธุรกรรมไปที่ Address ของ Proxy (`0xA0b869...eB48`) เสมอ ห้ามเรียกไปที่ Implementation Contract โดยตรง
-* **การทดสอบบน Local / Forked Mainnet:** หากต้องการทดสอบการดึงข้อมูลหรือโอนยอด `10,000 USDC` ร่วมกับสัญญา `0xA0b869...eB48` โดยไม่เสียค่า Gas จริง แนะนำให้ใช้เครื่องมือ **Hardhat** หรือ **Foundry (Anvil)** เพื่อทำ **Mainnet Forking** จำลองสถานะบล็อกเชนล่าสุดมาทดสอบในเครื่องครับ
-* 
+* **The actual USDC Proxy Architecture:** The contract `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` on the Ethereum Mainnet operates using the **FiatTokenProxy** pattern (Transparent Proxy Pattern). When calling external functions, always send transactions to the proxy address (`0xA0b869...eB48`). Do not call it directly.  Direct Implementation Contract
+* **Testing on Local/Forked Mainnet:** To test retrieving or transferring `$1,653.92 USDC` with the contract `0xA0b869...eB48` without incurring actual gas fees, it is recommended to use **Hardhat** or **Foundry (Anvil)** to perform **Mainnet Forking** to simulate the latest blockchain state for testing on your machine.
+*
