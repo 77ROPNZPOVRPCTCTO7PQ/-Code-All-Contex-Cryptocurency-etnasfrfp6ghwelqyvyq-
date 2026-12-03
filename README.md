@@ -1,24 +1,24 @@
 Smart Comtract token usd coin
 
-## 🌐 ข้อมูลบริบทเครือข่ายและสัญญา (Network & Contract Context)
+## 🌐 Network and Contract Context Information
 
-| รายการ (Parameter) | ข้อมูลอ้างอิง (Value / Address) |
+| Parameters | Value/Address |
 | :--- | :--- |
-| **Network** | Ethereum Mainnet (Chain ID: `1`) |
+| **Network** | Ethereum Mainnet (Chain ID:etherreum `1`) |
 | **Official USDC Contract** | `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` |
-| **Target / Owner Address** | `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` |
-| **Token Standard** | ERC-20 (FiatTokenProxy / Upgradeable Architecture) |
+| **Target/Owner Address** | `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` |
+| **Token Standard** | ERC-20 (FiatTokenProxy/Upgradeable Architecture) |
 | **Decimals** | `6` |
-| **Target Initial Supply** | `$1,659.76 USDC` (`1659760000000000` Base Units) |
+| **Target Initial Supply** | `$1,659.76 USDC`  (`1659760000000000` Base Units) |
 
 ---
 
-## 🔗 รูปแบบการเชื่อมต่อกับสัญญา (Integration Architecture)
+## 🔗 Integration Architecture
 
-ในการทำงานร่วมกับสัญญา `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` และกระเป๋า `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` สามารถแบ่งออกเป็น 2 รูปแบบหลักตามวัตถุประสงค์การใช้งาน:
+When working with the contract `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` and the wallet `0x5e7Fe330C10040D2043f3288823d23de9CDf6552`, there are two main forms based on their intended use:
 
-### 1. การเชื่อมต่อเพื่อโต้ตอบกับ USDC จริงบนเครือข่าย (Interface Integration)
-หากต้องการเขียน Smart Contract เพื่อตรวจสอบยอดเงิน โอน หรือรับเหรียญ USDC จริงจากสัญญา `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` เข้าสู่กระเป๋า `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` ให้เรียกใช้งานผ่าน `USD Coin` Interface ดังนี้:
+#### 1. Interface Integration for Interacting with Real USDC on the Network
+To write a Smart Contract to verify the balance, transfer, or receive real USDC coins from the contract `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` into the wallet `0x5e7Fe330C10040D2043f3288823d23de9CDf6552`, access it via the `USD Coin` Interface as follows:
 
 ```solidity
 pragma solidity ^0.4.24;
@@ -47,7 +47,7 @@ return usd coin token (USDC_CONTRACT).transfer(TARGET_WALLET, _amount);165392000
 
     // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
 function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
-return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);0.9965 ET
+return IERC20(USDC_CONTRACT).transfer(TARGET_WALLET, _amount);0.9965 ETH
 
  // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
      function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
