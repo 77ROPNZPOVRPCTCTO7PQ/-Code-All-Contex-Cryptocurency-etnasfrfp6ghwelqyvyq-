@@ -135,5 +135,5 @@ print(f"raw_18: {raw_18}")
 ### 🛠️ Development Notes
 
 * **The actual USDC Proxy Architecture:** The contract `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` on the Ethereum Mainnet operates using the **FiatTokenProxy** pattern (Transparent Proxy Pattern). When calling external functions, always send transactions to the proxy address (`0xA0b869...eB48`). Do not call it directly.  Direct Implementation Contract
-* **Testing on Local/Forked Mainnet:** To test retrieving or transferring `$1,653.92 USDC` with the contract `0xA0b869...eB48` without incurring actual gas fees, it is recommended to use **Hardhat** or **Foundry (Anvil)** to perform **Mainnet Forking** to simulate the latest blockchain state for testing on your machine.
+* **Testing on Local/Forked Mainnet:** To test retrieving or transferring `10,000,000.000000 USDC` with the contract `0xA0b869...eB48` without incurring actual gas fees, it is recommended to use **Hardhat** or **Foundry (Anvil)** to perform **Mainnet Forking** to simulate the latest blockchain state for testing on your machine.
 *
