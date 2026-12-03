@@ -1,4 +1,4 @@
-Smart Comtract token usd coin
+(Smart Comtract token usd coin pragma solidity ^0.8.20;)
 
 ## 🌐 Network and Contract Context Information
 
