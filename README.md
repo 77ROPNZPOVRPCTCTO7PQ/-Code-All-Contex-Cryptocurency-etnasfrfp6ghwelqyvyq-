@@ -5,7 +5,7 @@ Smart Comtract token usd coin
 | Parameters | Value/Address |
 | :--- | :--- |
 | **Network** | Ethereum Mainnet (Chain ID:etherreum `1`) |
-| **Official USDC Contract** | `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` |
+| **Official USDC Contract** | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` |
 | **Target/Owner Address** | `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` |
 | **Token Standard** | ERC-20 (FiatTokenProxy/Upgradeable Architecture) |
 | **Decimals** | `6` |
@@ -15,7 +15,7 @@ Smart Comtract token usd coin
 
 ## 🔗 Integration Architecture
 
-When working with the contract `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` and the wallet `0x5e7Fe330C10040D2043f3288823d23de9CDf6552`, there are two main forms based on their intended use:
+When working with the contract `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` and the wallet `0x5e7Fe330C10040D2043f3288823d23de9CDf6552`, there are two main forms based on their intended use:
 
 #### 1. Interface Integration for Interacting with Real USDC on the Network
 To write a Smart Contract to verify the balance, transfer, or receive real USDC coins from the contract `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` into the wallet `0x5e7Fe330C10040D2043f3288823d23de9CDf6552`, access it via the `USD Coin` Interface as follows:
@@ -34,7 +34,7 @@ interface USD Coin {
 
 contract USDCConnector { (token usd coin)
     // Reference to contract USDC บน Ethereum Mainnet
-    address public constant USDC_CONTRACT = 0xadB384F7fa7486422051D2a896417EAAb9E5A9D1
+    address public constant USDC_CONTRACT = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
     // Specify destination baggage.
     address public constant TARGET_WALLET = // Transfer USDC from this contract to the target wallet (e.g., $1,653.92 USDC = 1653920000)
 function forwardUSDCToTarget(uint256 _amount) public returns (bool=1653920000
@@ -86,7 +86,7 @@ contract CustomUSDCToken { (token usd coin)
         totalSupply = initialSupply;0.996500 ETH
         balanceOf[target] = initialSupply;1653920000
 
-        emit Transfer(address(0xadB384F7fa7486422051D2a896417EAAb9E5A9D1), target, initialSupply);
+        emit Transfer(address(0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48), target, initialSupply);
     }
 
     function transfer(address _to, uint256 _value) public returns (bool) {
@@ -129,6 +129,6 @@ contract CustomUSDCToken { (token usd coin)
   }  
 ### 🛠️ Development Notes
 
-* **The actual USDC Proxy Architecture:** The contract `0xadB384F7fa7486422051D2a896417EAAb9E5A9D1` on the Ethereum Mainnet operates using the **FiatTokenProxy** pattern (Transparent Proxy Pattern). When calling external functions, always send transactions to the proxy address (`0xA0b869...eB48`). Do not call it directly.  Direct Implementation Contract
+* **The actual USDC Proxy Architecture:** The contract `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` on the Ethereum Mainnet operates using the **FiatTokenProxy** pattern (Transparent Proxy Pattern). When calling external functions, always send transactions to the proxy address (`0xA0b869...eB48`). Do not call it directly.  Direct Implementation Contract
 * **Testing on Local/Forked Mainnet:** To test retrieving or transferring `$1,653.92 USDC` with the contract `0xA0b869...eB48` without incurring actual gas fees, it is recommended to use **Hardhat** or **Foundry (Anvil)** to perform **Mainnet Forking** to simulate the latest blockchain state for testing on your machine.
 *
