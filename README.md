@@ -4,7 +4,7 @@ Smart Comtract token usd coin
 
 | Parameters | Value/Address |
 | :--- | :--- |
-| **Network** | Ethereum Mainnet (Chain ID:etherreum `1`) |
+| **Network** | Ethereum Mainnet (Chain ID:etherreum ) |
 | **Official USDC Contract** | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` |
 | **Target/Owner Address** | `0x5e7Fe330C10040D2043f3288823d23de9CDf6552` |
 | **Token Standard** | ERC-20 (FiatTokenProxy/Upgradeable Architecture) |
