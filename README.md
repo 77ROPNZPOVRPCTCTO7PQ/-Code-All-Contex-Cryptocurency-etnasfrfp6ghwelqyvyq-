@@ -1,4 +1,5 @@
-(Smart Comtract token usd coin pragma solidity ^0.8.20;)
+Contract name:FiatTokenProxy Token USD Coin(USDC)
+Compiler version:v0.4.24+commit.e67f0147
 
 ## 🌐 Network and Contract Context Information
 
