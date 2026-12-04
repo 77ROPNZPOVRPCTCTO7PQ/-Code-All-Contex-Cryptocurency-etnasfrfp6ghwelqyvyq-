@@ -1,4 +1,4 @@
-Contract name:FiatTokenProxy Token USD Coin(USDC)
+Contract Token USD Coin(USDC)
 Compiler version:v0.4.24+commit.e67f0147
 
 ## 🌐 Network and Contract Context Information
