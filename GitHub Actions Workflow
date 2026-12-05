@@ -1,0 +1,30 @@
+name: Solidity v0.4.24+commit.e67f0147 Compile Workflow hardhat.config.js
+on:(pull_request)
+  push:(actions/checkout@v4)
+    branches: [ main ]
+  pull_request:Node.js.18
+    branches: [ main ]
+
+jobs:npm install
+  build:package.json
+    runs-on: ubuntu-latestnpm install solc@0.4.24
+
+    steps:เวอร์ชัน 0.4.24
+      - name: Checkout repository v0.4.24 Compile Workflow
+        uses: actions/checkout@v40.4.24
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:hardhat.config.js
+          node-version: '18'0.4.24
+
+      - name: Install dependencies
+        run: npm instal
+
+      - name: Install exact solc v0.4.24+commit.e67f0147
+        run: npm install solc@0.4.24
+
+      - name: Compile Contracts 
+        run: npx hardhat compile hardhat.config.js.0.4.24
+Unit Test
+  artifacts actions/upload-artifact 
