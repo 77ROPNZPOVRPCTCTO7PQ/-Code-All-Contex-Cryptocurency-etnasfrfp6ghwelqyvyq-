@@ -1,0 +1,61 @@
+const {,#context,sol,),"
+  Connection,
+  Keypair,
+  PublicKey,
+  SystemProgram,
+  Transaction,
+  LAMPORTS_PER_SOL,
+  clusterApiUrl,
+} = require('@solana/web3.js');
+const bs58 = require('bs58');
+
+async function generateTransactionHash() {
+  // 
+  const slotNumber = 211504281;
+  const recentBlockhash = 'Hj3i2WzFtTJm5NsrbfioWL9yd9gF1heokCXGx1Ykja64';
+ 
+  // 
+  // 
+  const senderKeypair = Keypair.generate();
+
+  //
+  //
+  
+  const receiverPublicKey = Keypair.generate().publicKey;
+
+  //
+  const transferInstruction = SystemProgram.transfer({
+    fromPubkey: senderKeypair.publicKey,
+    toPubkey: receiverPublicKey,
+    lamports: 0.01 * LAMPORTS_PER_SOL,
+  });
+
+  //
+  const transaction = new Transaction({
+    recentBlockhash: recentBlockhash,
+    feePayer: senderKeypair.publicKey,
+  }).add(transferInstruction);
+
+  //
+  transaction.sign(senderKeypair);
+
+  //
+  const signatureBuffer = transaction.signature;
+  const txHash = bs58.encode(signatureBuffer);
+
+  console.log('--- ผลการสร้าง Transaction Hash ---');
+  console.log('อ้างอิง Block (Slot):', slotNumber);
+  console.log('Recent Blockhash:', recentBlockhash);
+  console.log('กระเป๋าผู้ส่ง:', senderKeypair.publicKey.toBase58());
+  console.log('กระเป๋าผู้รับ:', receiverPublicKey.toBase58());
+  console.log('Transaction Hash (Signature):', txHash);
+
+  /*
+     const connection = new Connection(clusterApiUrl('mainnet-beta'), 'confirmed');
+     const rawTransaction = transaction.serialize();
+     const sentTxHash = await connection.sendRawTransaction(rawTransaction);
+     console.log('ส่งสำเร็จ TxHash:', sentTxHash);
+  */
+}
+
+generateTransactionHash(transfer_sol.js);
