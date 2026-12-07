@@ -1,0 +1,46 @@
+        ##,"Smart,Contract,Python, JavaScript, Solidity, PHP,");
+   ##,"pip install web3,");
+
+<!DOCTYPE html>
+<html lang="th">BscScan,");
+<head>0x79356a5c8f1d6c7bb387b9b2e2317978ce3757fdbf655fcf9a5e61639542189b,");
+  <meta charset="UTF-8">
+  <title> Block BNB Chain #137663758</title>
+  <style>
+    body { font-family: sans-serif; background-color: #f4f6f8; padding: 20px; }
+    .card { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .header { border-bottom: 2px solid #f0b90b; padding-bottom: 10px; margin-bottom: 15px; }
+    .header h2 { margin: 0; color: #1e2329; }
+    .item { margin-bottom: 12px; line-height: 1.5; }
+    .label { font-weight: bold; color: #474d57; }
+    .address { background: #fef6d8; padding: 8px 12px; border-radius: 6px; font-family: monospace; word-break: break-all; margin-top: 15px; border: 1px solid #f0b90b; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <h2>,"Block details BNB Chain</h2>137663758</title
+  </div>
+  
+  <div class="item">
+    <span class="label">• numberblock (Block Height):</span> 137663758 เป็นลำดับที่ของบล็อกนี้บนเชน
+  </div>
+  <div class="item">
+    <span class="label">•(Validated By):</span> Shannon (Consensus) ใช้เวลาสร้างบล็อกเพียง 1 วินาที
+  </div>
+  <div class="item">
+    <span class="label">;(Transactions):</span> มี 73 ธุรกรรมหลัก และ 16 ธุรกรรมภายใน (Internal Transactions) ที่เกิดจากการทำงานของ Smart Contract
+  </div>
+  <div class="item">
+    <span class="label">•(Size):</span> 47,286 ไบต์ (ประมาณ 47.2 KB)
+  </div>
+
+  <div class="address">
+    <strong>BNB Address:</strong><br>
+    0x5e7Fe330C10040D2043f3288823d23de9CDf6552
+  </div>
+</div>
+
+</body>BscScan API,);
+</html>
