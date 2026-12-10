@@ -1,1 +1,14 @@
-https://eth-mainnet.g.alchemy.com/v2/OtLwnAuWVAQv302Wf9GiSCY59L38Qr6L
+Help me get started with Alchemy's Node RPCs.
+
+My Alchemy configuration:
+- Network: Ethereum Mainnet
+- Endpoint: https://eth-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY
+
+I'll provide my Alchemy API key via an environment variable — please ask me to create a .env file with ALCHEMY_API_KEY=<my-key> and read it via process.env.ALCHEMY_API_KEY. Never hard-code the key.
+
+Please:
+1. Set up a new Node.js project (use dotenv to load ALCHEMY_API_KEY)
+2. Write a demo-script.js file that demonstrates how to use the Node RPCs
+3. Show me how to run it and explain the response
+
+Documentation: https://alchemy.com/docs
