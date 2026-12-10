@@ -1,0 +1,10 @@
+# Check your architecture first
+dpkg --print-architecture
+
+# amd64 (Intel/AMD)
+curl -LO https://github.com/quicknode/cli/releases/latest/download/qn_amd64.deb
+sudo apt install ./qn_amd64.deb
+
+# arm64
+curl -LO https://github.com/quicknode/cli/releases/latest/download/qn_arm64.deb
+sudo apt install ./qn_arm64.deb
